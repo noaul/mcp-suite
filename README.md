@@ -41,6 +41,8 @@ codex mcp login mail-hub
 
 自建邮箱可以按域名和前缀批量创建，支持分组、筛选和批量管理。国内、海外的 DaMail 分别保管第三方账号。打开「客户端授权」后可单独选择邮箱、附件、整理和草稿权限。原有客户端不会自动获得第三方邮箱权限。
 
+在「草稿与发件」中可写邮件、按邮箱设置签名、编辑自建草稿，并切换手机和电脑预览。MCP 与 REST 发信共用日常、商务、学术和通知四套模板，可单独设置字体、字号和行距。
+
 自建邮箱可用 `email_draft` 创建以下草稿。在「草稿与发件」检查 HTML 预览和纯文本版本。只有明确要求发出时才调用 `email_compose` 或提交自建邮箱草稿。第三方邮箱提交草稿后进入 DaMail 网页审批。
 
 ```json
@@ -50,11 +52,14 @@ codex mcp login mail-hub
   "to": ["reader@example.org"],
   "subject": "项目进展",
   "heading": "本周计划",
+  "template": "business",
   "headingFontSize": 24,
   "bodyFontSize": 18,
   "html": "<p>周三完成<strong>接口联调</strong>。</p>"
 }
 ```
+
+修改自建草稿时，给 `email_draft` 传 `action: "update"`、草稿 ID、最新 `revision` 和需要更改的字段。第三方使用 `external_email_draft`，支持相同的富文本模板。修改第三方草稿的样式时要附上完整正文。详见[排版与签名说明](https://github.com/noaul/cloud-mail-mcp#写信排版与签名)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/mail-hub-dark.png">
