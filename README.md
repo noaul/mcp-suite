@@ -86,7 +86,7 @@ codex mcp login mail-hub
 
 ## ImgBed MCP
 
-Node.js 和 Docker 版本支持 OAuth 动态注册、PKCE S256 和管理台撤销。Workers 版本使用独立 Bearer Key。已有公开列表的上游可显式开启只读模式，原图床的公开范围不变。私有图床应使用专用令牌。首次配置建议仅授予图床的 `list` 和网关的 `read`，再设置目录前缀。用 `imgbed_list` 列出目录，用 `imgbed_link` 生成 Markdown 链接。上传、标签和移动单独启用。读取本机文件仅支持本机 stdio。
+Node.js 和 Docker 版本支持 OAuth 动态注册和 PKCE S256。在 `/admin` 复制地址或检测图床连接，在「客户端授权」查看和撤销授权，在「访问范围」查看可用目录和工具。Workers 版本使用独立 Bearer Key。已有公开列表的上游可显式开启只读模式，原图床的公开范围不变。私有图床应使用专用令牌。首次配置建议仅授予图床的 `list` 和网关的 `read`，再设置目录前缀。用 `imgbed_list` 列出目录，用 `imgbed_link` 生成 Markdown 链接。上传、标签和移动单独启用。读取本机文件仅支持本机 stdio。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/imgbed-dark.png">
