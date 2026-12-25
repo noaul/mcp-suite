@@ -7,7 +7,7 @@
 | [Mail Hub MCP](https://github.com/noaul/cloud-mail-mcp#readme) | 自建邮箱、Gmail、Foxmail、验证码、格式化邮件 | Workers、D1、KV，可连接两台 DaMail | `/` |
 | [WeKnora MCP](https://github.com/noaul/weknora-mcp#readme) | 查知识库、搜索文档、按应用限制访问范围 | Node.js、WeKnora、官方 MCP | `/mcp-console/` |
 | [WPS MCP](https://github.com/noaul/wps-mcp#readme) | 搜索个人云盘、读取文档、修改表格 | Docker、Python、官方 kdocs-cli | `/admin` |
-| [ImgBed MCP](https://github.com/noaul/imgbed-mcp#readme) | 图片检索、直链、上传、标签与移动 | Workers、Node.js 或本机 stdio | `/admin`（Node.js） |
+| [ImgBed MCP](https://github.com/noaul/imgbed-mcp#readme) | 图片检索、直链、上传下载、标签与移动 | Workers、Node.js 或本机 stdio | `/admin`（Node.js） |
 
 ## 首次接入
 
@@ -23,7 +23,7 @@
 - 首次接入 Mail Hub 时先登录自建邮箱主账号。自建邮箱与第三方邮箱分开授权。
 - WeKnora 使用网关管理员登录。新接入的客户端默认只读指定知识库。
 - WPS 需要先在控制台完成金山账号授权。客户端连接时登录 WPS MCP 网关。
-- ImgBed 使用 Node.js 或 Docker 部署，先配置 HTTPS 和独立管理员密码。网页登录只开放图片检索和链接工具。
+- ImgBed 使用 Node.js 或 Docker 部署，先配置 HTTPS 和独立管理员密码。OAuth 默认只读，可按需勾选写权限。小米手机等客户端可在「客户端授权」生成独立 API Key。
 - 若工作区不允许添加自定义应用，需由工作区管理员开放对应功能。不要把网关管理员密码、上游 Token 或登录 Cookie 粘贴到对话里。
 
 ### 其他客户端
@@ -86,7 +86,7 @@ codex mcp login mail-hub
 
 ## ImgBed MCP
 
-Node.js 和 Docker 版本支持 OAuth 动态注册和 PKCE S256。在 `/admin` 复制地址或检测图床连接，在「客户端授权」查看和撤销授权，在「访问范围」查看可用目录和工具。Workers 版本使用独立 Bearer Key。已有公开列表的上游可显式开启只读模式，原图床的公开范围不变。私有图床应使用专用令牌。首次配置建议仅授予图床的 `list` 和网关的 `read`，再设置目录前缀。用 `imgbed_list` 列出目录，用 `imgbed_link` 生成 Markdown 链接。上传、标签和移动单独启用。读取本机文件仅支持本机 stdio。
+Node.js 和 Docker 版本支持 OAuth 动态注册和 PKCE S256。在 `/admin` 复制地址或检测图床连接，在「客户端授权」管理 OAuth 授权和各设备的 API Key，在「访问范围」查看可用目录和工具。Workers 版本使用独立 Bearer Key。已有公开列表的上游可显式开启只读模式，原图床的公开范围不变。私有图床应使用专用令牌。首次配置建议仅授予图床的 `list` 和网关的 `read`，再设置目录前缀。用 `imgbed_list` 列出目录，用 `imgbed_link` 生成 Markdown 链接，用 `imgbed_download` 获取图片。上传、标签和移动单独启用。读取本机文件仅支持本机 stdio。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/imgbed-dark.png">
