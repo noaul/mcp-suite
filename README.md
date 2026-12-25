@@ -1,6 +1,6 @@
 # MCP Suite
 
-四个可独立部署的远程 MCP 网关。每套服务有自己的授权和数据范围，可单独接入，也可同时连接到一个 AI 客户端。这个仓库集中维护接入说明、权限对照和界面截图，代码与部署脚本保留在各项目仓库中。
+四个可独立部署的远程 MCP 网关，统一采用与 Mail Hub MCP 一致的悬浮毛玻璃控制台界面（支持浅色/深色模式、8 种主题色与毛玻璃开关）以及 OAuth 2.1 动态注册 + PKCE S256 与按设备独立密钥双轨授权。每套服务有自己的授权和数据范围，可单独接入，也可同时连接到一个 AI 客户端。这个仓库集中维护接入说明、权限对照和界面截图，代码与部署脚本保留在各项目仓库中。
 
 | 网关与安装说明 | 适合的任务 | 运行环境 | 控制台 |
 | --- | --- | --- | --- |
@@ -68,7 +68,7 @@ codex mcp login mail-hub
 
 ## WeKnora MCP
 
-可以按客户端限制可访问的知识库和工具。动态注册需要用户登录确认，支持 PKCE S256。旧应用可继续使用预创建的凭据。检查接入效果时，先要求客户端列出允许访问的知识库，再用一条无敏感信息的查询验证范围。
+控制台布局与外观面板已对齐 Mail Hub MCP，可在「客户端授权」中按客户端限制可访问的知识库和工具，同时管理 OAuth 授权与固定 Bearer Token。动态注册支持 PKCE S256 并在网页登录页核对权限后放行，旧应用可继续使用预创建的凭据。检查接入效果时，先要求客户端列出允许访问的知识库，再用一条无敏感信息的查询验证范围。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/weknora-dark.png">
@@ -77,7 +77,7 @@ codex mcp login mail-hub
 
 ## WPS MCP
 
-控制台分别配置可读目录和可写目录。建议先用专门的测试文件夹验证读写边界。即使客户端具有写权限，删除与公开分享仍受全局开关限制。容器更新前备份数据目录与环境配置，保留官方 CLI 的登录态。
+控制台布局、外观面板与授权页已对齐 Mail Hub MCP，分别配置可读目录和可写目录，并在「客户端授权」中集中管理 OAuth 2.1 动态注册客户端与按设备签发的静态密钥。建议先用专门的测试文件夹验证读写边界。即使客户端具有写权限，删除与公开分享仍受全局开关限制。容器更新前备份数据目录与环境配置，保留官方 CLI 的登录态。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/wps-dark.png">
@@ -86,7 +86,7 @@ codex mcp login mail-hub
 
 ## ImgBed MCP
 
-Node.js 和 Docker 版本支持 OAuth 动态注册和 PKCE S256。在 `/admin` 复制地址或检测图床连接，在「客户端授权」管理 OAuth 授权和各设备的 API Key，在「访问范围」查看可用目录和工具。Workers 版本使用独立 Bearer Key。已有公开列表的上游可显式开启只读模式，原图床的公开范围不变。私有图床应使用专用令牌。首次配置建议仅授予图床的 `list` 和网关的 `read`，再设置目录前缀。用 `imgbed_list` 列出目录，用 `imgbed_link` 生成 Markdown 链接，用 `imgbed_download` 获取图片。上传、标签和移动单独启用。读取本机文件仅支持本机 stdio。
+Node.js 和 Docker 版本的管理台与授权确认页已对齐 Mail Hub MCP，支持 OAuth 2.1 动态注册和 PKCE S256。在 `/admin` 复制地址、调整外观或检测图床连接，在「客户端授权」管理 OAuth 授权和各设备的 API Key，在「访问范围」查看可用目录和工具。Workers 版本使用独立 Bearer Key。已有公开列表的上游可显式开启只读模式，原图床的公开范围不变。私有图床应使用专用令牌。首次配置建议仅授予图床的 `list` 和网关的 `read`，再设置目录前缀。用 `imgbed_list` 列出目录，用 `imgbed_link` 生成 Markdown 链接，用 `imgbed_download` 获取图片。上传、标签和移动单独启用。读取本机文件仅支持本机 stdio。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/imgbed-dark.png">
